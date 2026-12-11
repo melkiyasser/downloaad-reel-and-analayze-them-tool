@@ -1,0 +1,10 @@
+# Everything ReelKit installs for itself (uv, Python, packages, settings)
+.runtime/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+# Old local folders, never part of the app
+.venv/
+downloads/
+reels/
