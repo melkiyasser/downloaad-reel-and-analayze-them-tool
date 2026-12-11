@@ -1,0 +1,7 @@
+# Installed automatically by the launcher into .runtime/venv. Nobody needs to run this by hand.
+flask>=3.0
+waitress>=3.0
+yt-dlp[default]
+deno>=2.0
+imageio-ffmpeg>=0.5
+send2trash>=1.8
