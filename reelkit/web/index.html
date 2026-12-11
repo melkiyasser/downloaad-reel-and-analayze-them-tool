@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ReelKit</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23d7261e'/><path d='M12 9v14l11-7z' fill='white'/></svg>">
+<link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+
+<header class="masthead">
+  <div class="topline wrap">
+    <span id="edition">Vol. 1</span>
+    <span id="dateline"></span>
+    <button class="engine" id="engine" type="button" data-go="desk" title="Video engine status">
+      <i class="dot"></i><span id="engine-text">Checking the engine…</span>
+    </button>
+  </div>
+  <div class="wrap nameplate-row">
+    <h1 class="nameplate">Reel<em>Kit</em></h1>
+    <p class="motto">Every video worth keeping, saved to <u>your own computer</u> in one click. No account. No ads. No tracking.</p>
+  </div>
+  <nav class="sections wrap" aria-label="Sections">
+    <button type="button" data-go="front" class="on">Front page</button>
+    <button type="button" data-go="library">Library <b id="lib-count"></b></button>
+    <button type="button" data-go="desk">The Desk</button>
+  </nav>
+</header>
+
+<div class="strips" aria-label="What you can make">
+  <div class="strip red" data-dir="left">
+    <span class="tag">Breaking</span>
+    <div class="track" id="strip-a"></div>
+  </div>
+  <div class="strip ink" data-dir="right">
+    <span class="tag">Made with it</span>
+    <div class="track" id="strip-b"></div>
+  </div>
+</div>
+
+<main id="main">
+  <!-- FRONT PAGE -->
+  <section id="front" class="page wrap">
+    <div class="front-grid">
+      <article class="lead">
+        <p class="kicker">Today's lead story</p>
+        <h2 class="headline">Paste a link.<br>Keep the video.</h2>
+
+        <form id="grab" class="paste" autocomplete="off">
+          <label class="sr" for="links">Video link</label>
+          <textarea id="links" rows="1" spellcheck="false"
+            placeholder="Paste a link from YouTube, Instagram, TikTok…"></textarea>
+          <button type="button" id="paste-btn" class="ghost small" title="Paste from clipboard">Paste</button>
+        </form>
+        <p class="hint" id="hint">One link, or many (one per line). Playlists work too.</p>
+
+        <div id="preview" class="preview" hidden></div>
+
+        <fieldset class="modes" id="modes">
+          <legend class="sr">What do you want?</legend>
+          <label class="mode">
+            <input type="radio" name="mode" value="video" checked>
+            <span class="mode-card"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="M17 10l4-2.5v9L17 14"/></svg>
+            <b>Video</b><small>MP4 that plays everywhere</small></span>
+          </label>
+          <label class="mode">
+            <input type="radio" name="mode" value="audio">
+            <span class="mode-card"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+            <b>Audio</b><small>MP3, M4A or WAV</small></span>
+          </label>
+        </fieldset>
+
+        <div class="opts">
+          <label class="field" data-for="video"><span>Quality</span>
+            <select id="quality"><option value="best">Best available</option><option value="2160">4K</option><option value="1080">1080p Full HD</option><option value="720">720p HD</option><option value="480">480p (small file)</option><option value="360">360p (smallest)</option></select>
+          </label>
+          <label class="field" data-for="audio"><span>Format</span>
+            <select id="audio_format"><option value="mp3">MP3 (works everywhere)</option><option value="m4a">M4A (original quality)</option><option value="wav">WAV (for editing)</option></select>
+          </label>
+        </div>
+
+        <button id="go" class="press" type="button" disabled>
+          <span id="go-text">Paste a link to start</span>
+        </button>
+        <p class="error" id="grab-error" role="alert" hidden></p>
+      </article>
+
+      <aside class="pressroom" aria-live="polite">
+        <div class="col-head"><h3>On the press</h3><button type="button" class="link" id="clear-jobs" hidden>Clear finished</button></div>
+        <ol id="jobs" class="jobs"></ol>
+        <div id="jobs-empty" class="empty-press">
+          <p class="big">The press is quiet.</p>
+          <p>Downloads appear here while they run. Finished ones go straight to your <a href="#" data-go="library">Library</a>.</p>
+        </div>
+      </aside>
+    </div>
+
+    <section class="classifieds" aria-labelledby="cl-h">
+      <div class="rule-head"><h3 id="cl-h">What people make with it</h3><span>Tap one to set it up</span></div>
+      <div class="cl-grid" id="cl-grid"></div>
+    </section>
+  </section>
+
+  <!-- LIBRARY -->
+  <section id="library" class="page wrap" hidden>
+    <div class="lib-head">
+      <div>
+        <p class="kicker">The archive</p>
+        <h2 class="headline small">Your library</h2>
+        <p class="hint">Saved in <button type="button" class="link" id="lib-folder"></button></p>
+      </div>
+      <input type="search" id="lib-search" placeholder="Search your downloads…" aria-label="Search the library">
+    </div>
+    <div id="lib-grid" class="lib-grid"></div>
+    <div id="lib-empty" class="empty-lib" hidden>
+      <p class="big">Nothing in the archive yet.</p>
+      <p>Grab your first video on the <a href="#" data-go="front">Front page</a>.</p>
+    </div>
+  </section>
+
+  <!-- DESK -->
+  <section id="desk" class="page wrap" hidden>
+    <p class="kicker">Behind the scenes</p>
+    <h2 class="headline small">The Desk</h2>
+    <div class="desk-grid">
+      <div class="card">
+        <h3>Video engine</h3>
+        <p class="muted">ReelKit uses <b>yt-dlp</b> to read video sites. Sites change often, so keep it fresh. ReelKit checks once a day by itself.</p>
+        <dl class="kv"><dt>Installed</dt><dd id="yt-installed">…</dd><dt>Newest</dt><dd id="yt-latest">…</dd></dl>
+        <div class="row"><button type="button" class="press small" id="yt-update" hidden>Update now</button><button type="button" class="ghost small" id="check-updates">Check again</button></div>
+      </div>
+      <div class="card">
+        <h3>ReelKit</h3>
+        <p class="muted">The app updates itself too. Your library and settings are never touched.</p>
+        <dl class="kv"><dt>This copy</dt><dd id="app-installed">…</dd><dt>Newest</dt><dd id="app-latest">…</dd></dl>
+        <div class="row"><button type="button" class="press small" id="app-update" hidden>Update ReelKit</button></div>
+        <p class="note" id="dev-note" hidden>This is a developer copy (it has a .git folder), so it updates with <code>git pull</code> instead.</p>
+      </div>
+      <div class="card">
+        <h3>Library folder</h3>
+        <p class="muted">Every download gets its own folder in here, with its cover image beside it.</p>
+        <div class="row"><input type="text" id="library-path" aria-label="Library folder"><button type="button" class="ghost small" id="library-save">Save</button></div>
+        <div class="row"><button type="button" class="ghost small" id="library-open">Open the folder</button></div>
+      </div>
+      <div class="card">
+        <h3>Sites that need a login</h3>
+        <p class="muted">Some videos (private, age-limited, some Instagram) only open when you're logged in. ReelKit can borrow the login from a browser on this computer. Leave it off unless a download asks for it.</p>
+        <label class="field"><span>Use the login from</span>
+          <select id="cookies"><option value="">Nobody (recommended)</option><option value="chrome">Chrome</option><option value="safari">Safari</option><option value="firefox">Firefox</option><option value="edge">Edge</option><option value="brave">Brave</option><option value="opera">Opera</option></select>
+        </label>
+      </div>
+      <div class="card">
+        <h3>Under the hood</h3>
+        <dl class="kv"><dt>Converter (ffmpeg)</dt><dd id="ffmpeg">…</dd><dt>YouTube helper (deno)</dt><dd id="deno">…</dd></dl>
+        <div class="row"><button type="button" class="danger small" id="quit">Quit ReelKit</button></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <span>ReelKit runs only on this computer. Please download only what you have the right to keep.</span>
+  <span id="foot-version"></span>
+</footer>
+
+<dialog id="item" class="item-dialog" aria-label="Video details">
+  <div class="item-body" id="item-body"></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden></div>
+<div class="curtain" id="curtain" hidden><div><p class="big">Restarting ReelKit…</p><p>This page comes back by itself in a few seconds.</p></div></div>
+
+<script src="/web/app.js"></script>
+</body>
+</html>
