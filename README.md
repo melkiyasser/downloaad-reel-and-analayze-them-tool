@@ -79,9 +79,23 @@ That's it. Works with YouTube, Instagram, TikTok, X, Facebook, Vimeo, SoundCloud
 
 ## More help
 
+### YouTube says "Sign in to confirm you're not a bot"
+
+**What's happening:** this isn't ReelKit, and your computer isn't in trouble. YouTube sometimes stops answering download tools from an internet connection it sees a lot of downloads from, and asks it to prove it's a person. It happens to every tool built on yt-dlp, and more often on shared, office or VPN connections.
+
+**What to do:**
+
+1. Make sure you're logged in to YouTube in a browser on this computer (any Google account works).
+2. When the message shows, click that browser's name under **Use the login from**. ReelKit tries again by itself.
+   - **Mac:** if your Mac asks to let ReelKit use the browser's saved data, click **Always Allow**.
+   - **Windows:** use Firefox if you can, or close Chrome / Edge first (they lock their logins while open).
+3. Still blocked? Wait a few hours, switch off your VPN, or try another network. It usually clears up on its own.
+
+ReelKit reads the login on your computer only, to open the video the way your browser would. It never sends it anywhere else. To stop using it, go to **The Desk → Sites that need a login → Nobody**.
+
 ### A download asks for a login
 
-Some videos (private ones, age-limited ones, some Instagram posts) only open when you're logged in. On **The Desk**, under *Sites that need a login*, choose the browser where you're logged in to that site and try again. Leave it on *Nobody* the rest of the time.
+Private, age-limited and members-only videos (and some Instagram posts) only open when you're logged in. ReelKit shows the same **Use the login from** buttons: pick the browser where you're logged in to that site.
 
 ### Updates
 

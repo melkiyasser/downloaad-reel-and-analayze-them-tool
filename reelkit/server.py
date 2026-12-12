@@ -1,6 +1,7 @@
 """The local web server. Only this computer can reach it (127.0.0.1)."""
 import os
 import shutil
+import sys
 import threading
 from pathlib import Path
 
@@ -60,7 +61,8 @@ def probe():
     try:
         return jsonify(media.probe(url, config.load()))
     except Exception as e:
-        return fail(media.friendly_error(e))
+        return jsonify(error=media.friendly_error(e), kind=media.error_kind(e),
+                       browser=config.load().get("cookies_browser") or ""), 400
 
 
 @app.post("/api/jobs")
@@ -155,6 +157,12 @@ def system():
         "settings": config.load(), "library": str(config.library()),
         "ffmpeg": "built in" if ff and ".runtime" in ff else ("on this computer" if ff else None),
         "deno": bool(shutil.which("deno")), "busy": jobs.busy()})
+
+
+@app.get("/api/browsers")
+def browsers():
+    return jsonify(browsers=media.installed_browsers(), current=config.load().get("cookies_browser") or "",
+                   platform="mac" if sys.platform == "darwin" else "windows" if os.name == "nt" else "linux")
 
 
 @app.get("/api/system/check")

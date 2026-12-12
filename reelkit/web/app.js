@@ -11,7 +11,7 @@ async function api(path, { method = "GET", body } = {}) {
   });
   let data = {};
   try { data = await r.json(); } catch { /* empty reply */ }
-  if (!r.ok) throw new Error(data.error || `Something went wrong (${r.status}).`);
+  if (!r.ok) throw Object.assign(new Error(data.error || `Something went wrong (${r.status}).`), { kind: data.kind, browser: data.browser });
   return data;
 }
 
@@ -153,7 +153,7 @@ async function readLinks() {
   } catch (err) {
     if (seq !== probeSeq) return;
     pv.hidden = true;
-    showError(err.message);
+    showError(err.message, err.kind);
   }
   setGo();
 }
@@ -181,12 +181,55 @@ function setGo(loading) {
   const n = probed?.urls?.length || 0;
   const m = checkedMode();
   if (loading) { b.disabled = true; t.textContent = "Reading the link…"; return; }
-  if (!n) { b.disabled = true; t.textContent = urlsIn(links.value).length ? "Fix the link to start" : "Paste a link to start"; return; }
+  if (!n) {
+    b.disabled = true;
+    t.textContent = !urlsIn(links.value).length ? "Paste a link to start" : $("#grab-error .fix") && !$("#grab-error").hidden ? "Pick a login below" : "Fix the link to start";
+    return;
+  }
   b.disabled = false;
   t.textContent = n > 1 ? `Get all ${n} as ${m}` : m === "audio" ? "Download the audio" : "Download the video";
 }
 
-function showError(msg) { const e = $("#grab-error"); e.textContent = msg; e.hidden = false; }
+function showError(msg, kind) {
+  const e = $("#grab-error");
+  e.innerHTML = esc(msg) + loginHelp(kind);
+  e.hidden = false;
+}
+
+/* ---------- when a site asks for a login ---------- */
+// YouTube sometimes asks a whole internet connection to prove it isn't a robot.
+// The way past it is the login cookies of a browser on this computer: one click here, no Desk visit.
+const BROWSER_NAMES = { chrome: "Chrome", firefox: "Firefox", safari: "Safari", edge: "Edge", brave: "Brave", opera: "Opera", chromium: "Chromium" };
+let browsers = { browsers: [], current: "", platform: "" };
+api("/api/browsers").then(b => browsers = b).catch(() => {});
+
+function loginHelp(kind, retry = "probe") {
+  if (!["youtube_bot", "login", "cookie_read"].includes(kind)) return "";
+  const list = browsers.browsers.filter(b => b !== browsers.current || kind !== "cookie_read");
+  if (!list.length) return `<div class="fix"><small>Install Firefox or Chrome, log in to the site there, then try again.</small></div>`;
+  const hint = browsers.platform === "mac"
+    ? "Your Mac may ask to let ReelKit use the browser's saved data: click <b>Always Allow</b>. Safari also needs Full Disk Access for Terminal."
+    : browsers.platform === "windows" ? "Close the browser first if it's Chrome, Edge or Brave. Firefox works while open." : "";
+  return `<div class="fix"><span>Use the login from:</span>
+    ${list.map(b => `<button type="button" class="ghost small" data-login="${b}" data-retry="${esc(retry)}">${BROWSER_NAMES[b] || b}</button>`).join("")}
+    <small>Be logged in to the site in that browser (for YouTube, any Google account). ReelKit reads it on this computer only and sends it nowhere else. ${hint}</small></div>`;
+}
+
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-login]");
+  if (!b) return;
+  b.disabled = true;
+  await api("/api/settings", { method: "POST", body: { cookies_browser: b.dataset.login } });
+  browsers.current = b.dataset.login;
+  toast(`Using your ${BROWSER_NAMES[b.dataset.login] || b.dataset.login} login. Trying again…`);
+  const retry = b.dataset.retry;
+  if (retry === "probe") readLinks();
+  else {
+    const j = jobsById[retry];
+    if (j) { await api("/api/jobs", { method: "POST", body: { urls: [j.url], ...j.options } }); pollJobs(true); }
+  }
+  loadDesk(false);
+});
 
 $("#go").onclick = start;
 async function start() {
@@ -216,7 +259,9 @@ async function pollJobs(soon) {
   jobTimer = setTimeout(pollJobs, active || soon ? 900 : 5000);
 }
 
+let jobsById = {};
 function renderJobs(list) {
+  jobsById = Object.fromEntries(list.map(j => [j.id, j]));
   $("#jobs-empty").hidden = list.length > 0;
   $("#clear-jobs").hidden = !list.some(j => ["done", "error", "cancelled"].includes(j.status));
   $("#jobs").innerHTML = list.map(j => {
@@ -228,7 +273,7 @@ function renderJobs(list) {
       <div style="min-width:0"><b title="${esc(j.title || j.url)}">${esc(j.title || j.url.replace(/^https?:\/\/(www\.)?/, ""))}</b>
         <div class="st"><em>${esc(j.label)}</em>${pct && !finished ? " · " + pct : ""}${j.detail ? " · " + esc(j.detail) : ""}</div>
         ${finished ? "" : `<div class="bar ${j.percent == null ? "indet" : ""}"><i style="width:${j.percent ?? 0}%"></i></div>`}
-        ${j.error ? `<div class="err">${esc(j.error)}</div>` : ""}</div>
+        ${j.error ? `<div class="err">${esc(j.error)}${loginHelp(j.kind, j.id)}</div>` : ""}</div>
       ${j.status === "done" && j.item ? `<button type="button" class="ghost small open" data-open="${esc(j.item)}">Open</button>`
         : finished ? "" : `<button type="button" class="x" data-cancel="${j.id}" title="Cancel">✕</button>`}
     </li>`;

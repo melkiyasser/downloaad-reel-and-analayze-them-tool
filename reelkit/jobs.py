@@ -41,7 +41,7 @@ def add(urls, options):
             jid = uuid.uuid4().hex[:10]
             _jobs[jid] = {"id": jid, "url": url, "options": dict(options), "item": None,
                           "status": "queued", "label": STAGES["queued"], "percent": None,
-                          "title": None, "thumbnail": None, "detail": "", "error": None,
+                          "title": None, "thumbnail": None, "detail": "", "error": None, "kind": None,
                           "created": time.time(), "cancel": False}
             _order.append(jid)
             ids.append(jid)
@@ -129,7 +129,8 @@ def _worker():
             if job["cancel"]:
                 _set(job, "cancelled", percent=None, detail="")
             else:
-                _set(job, "error", percent=None, detail="", error=media.friendly_error(e))
+                _set(job, "error", percent=None, detail="", error=media.friendly_error(e),
+                     kind=media.error_kind(e))
 
 
 threading.Thread(target=_worker, daemon=True, name="reelkit-jobs").start()
