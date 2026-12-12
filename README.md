@@ -7,10 +7,56 @@ Free · no account · no ads · Mac, Windows and Linux.
 
 ## Install
 
-![Step 1: on GitHub, click Code, then Download ZIP](docs/img/install-1.png)
-![Step 2: double-click the start file for your computer](docs/img/install-2.png)
-![Step 3: allow it once (Mac: Open Anyway, Windows: Run anyway)](docs/img/install-3.png)
-![Step 4: the first start takes a few minutes, keep the window open](docs/img/install-4.png)
+**First, download it:** on GitHub click **Code → Download ZIP**, then open the ZIP.
+
+![Click Code, then Download ZIP](docs/img/download.png)
+
+Then pick your computer. **Way 1** types one line and never asks anything. **Way 2** is a double-click, and your computer asks you to allow it once.
+
+### Mac
+
+![Mac, way 1: open Terminal, type bash, drag the start file in, press Enter](docs/img/mac-terminal.png)
+
+Type `bash` and a space, drag **Start ReelKit (Mac).command** into the Terminal window, press Enter.
+
+<details><summary><b>Way 2 · Double-click</b></summary>
+
+![Mac, way 2: Done, then Open Anyway in Privacy & Security, then Open](docs/img/mac-allow.png)
+
+No **Open Anyway** button? Use Way 1.
+</details>
+
+### Windows
+
+![Windows, way 1: in the folder's address bar type the command and press Enter](docs/img/win-terminal.png)
+
+```
+cmd /c "Start ReelKit (Windows).bat"
+```
+
+<details><summary><b>Way 2 · Double-click</b></summary>
+
+![Windows, way 2: More info, then Run anyway](docs/img/win-allow.png)
+</details>
+
+### Linux
+
+![Linux, way 1: Open in Terminal, type the command, press Enter](docs/img/linux-terminal.png)
+
+```
+bash "Start ReelKit (Linux).sh"
+```
+
+<details><summary><b>Way 2 · Double-click</b></summary>
+
+![Linux, way 2: make it executable, then Run as a Program](docs/img/linux-allow.png)
+</details>
+
+### The first start
+
+![The first start takes a few minutes; keep the window open](docs/img/first-start.png)
+
+Only the first time takes a few minutes. After that ReelKit opens in seconds. To open it again later, repeat your way's last step.
 
 ## Use
 
@@ -31,10 +77,6 @@ That's it. Works with YouTube, Instagram, TikTok, X, Facebook, Vimeo, SoundCloud
 ---
 
 ## More help
-
-### Mac says "Apple could not verify…" and there's no Open Anyway
-
-Open **Terminal**, drag the file `launcher/start.sh` into it, put `bash ` in front, press Enter.
 
 ### A download asks for a login
 
