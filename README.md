@@ -2,6 +2,7 @@
 
 **Paste a link. Keep the video.**
 Free · no account · no ads · Mac, Windows and Linux.
+Powered by [yt-dlp](https://github.com/yt-dlp/yt-dlp) and [FFmpeg](https://ffmpeg.org), set up for you in one click.
 
 ![ReelKit in 30 seconds](docs/img/demo.gif)
 
@@ -99,6 +100,21 @@ Delete the ReelKit folder. Your downloads stay in `Downloads/ReelKit` until you 
 Please download only what you have the right to keep.
 
 ---
+
+## Under the hood
+
+ReelKit is a friendly face on free, open-source tools. All the credit for reading 1,800+ sites goes to them:
+
+| Tool | What it does in ReelKit |
+| --- | --- |
+| [yt-dlp](https://github.com/yt-dlp/yt-dlp) | The video engine: finds and downloads the video or audio from each site. Updated automatically. |
+| [FFmpeg](https://ffmpeg.org) (via [imageio-ffmpeg](https://github.com/imageio/imageio-ffmpeg)) | Joins video and sound into one MP4, converts audio to MP3, M4A or WAV, makes the cover image |
+| [Deno](https://deno.com) | Lets yt-dlp handle YouTube's player code |
+| [uv](https://github.com/astral-sh/uv) | Installs a private copy of Python and everything else, without touching your system |
+| [Python](https://www.python.org), [Flask](https://flask.palletsprojects.com) and [Waitress](https://github.com/Pylons/waitress) | Run the small local server behind the page, only reachable from your own computer |
+| [Send2Trash](https://github.com/arsenetar/send2trash) | "Move to trash" sends files to your real trash, so you can get them back |
+
+The page itself is plain HTML, CSS and JavaScript, with no outside fonts, trackers or analytics.
 
 ## For developers
 
