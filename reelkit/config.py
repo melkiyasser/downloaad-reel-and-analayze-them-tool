@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 RUNTIME = ROOT / ".runtime"
 SETTINGS_FILE = RUNTIME / "settings.json"
 VERSION = (ROOT / "VERSION").read_text().strip() if (ROOT / "VERSION").exists() else "0.0.0"
-REPO = "melkiyasser/downloaad-reel-and-analayze-them-tool"
+REPO = "melkiyasser/reelkit"
 BRANCH = "main"
 
 DEFAULTS = {
