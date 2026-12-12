@@ -36,7 +36,7 @@ def main():
     first = int(args[args.index("--port") + 1]) if "--port" in args else 5055
     open_browser = "--no-browser" not in args
     port_file = config.RUNTIME / "port"
-    if not open_browser and port_file.exists():
+    if not open_browser and "--port" not in args and port_file.exists():
         # restarting after an update: come back on the same address so the open page reconnects
         first = int(port_file.read_text().strip() or first)
         for _ in range(40):
