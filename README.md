@@ -1,76 +1,54 @@
 # ReelKit
 
 **Paste a link. Keep the video.**
+Free · no account · no ads · Mac, Windows and Linux.
 
-ReelKit saves videos and audio from YouTube, Instagram, TikTok, X, Facebook, Vimeo, SoundCloud, Twitch, Reddit and 1,800+ other sites to your computer. It runs as a page in your browser, but everything happens on your own computer: no account, no ads, no tracking.
+![ReelKit in 30 seconds](docs/img/demo.gif)
 
-- **Video**: an MP4 that plays on every phone and computer, from 360p up to 4K
-- **Audio**: MP3 (works everywhere), M4A (original quality) or WAV (for editing)
-- **Many at once**: paste a playlist, or fifty links one per line
-- **Library**: watch, find and open everything you saved
-- **Keeps itself up to date**: the app and its video engine update by themselves
+## Install
 
----
+![Step 1: on GitHub, click Code, then Download ZIP](docs/img/install-1.png)
+![Step 2: double-click the start file for your computer](docs/img/install-2.png)
+![Step 3: allow it once (Mac: Open Anyway, Windows: Run anyway)](docs/img/install-3.png)
+![Step 4: the first start takes a few minutes, keep the window open](docs/img/install-4.png)
 
-## Install (about 5 minutes, only once)
+## Use
 
-You don't need to know anything technical. You need an internet connection the first time.
+**1. Paste a link.** You see the title and picture.
 
-### 1. Download
+![Paste a link](docs/img/use-1-paste.jpg)
 
-On this page, click the green **Code** button, then **Download ZIP**. Unzip it (double-click the file). You get a folder; rename it **ReelKit** if you like, and put it wherever you want, for example in Documents.
+**2. Pick Video or Audio, press the button.**
 
-### 2. Start it
+![Downloading](docs/img/use-2-download.jpg)
 
-| Your computer | Double-click this file |
-| --- | --- |
-| **Mac** | `Start ReelKit (Mac).command` |
-| **Windows** | `Start ReelKit (Windows).bat` |
-| **Linux** | `Start ReelKit (Linux).sh` |
+**3. It's in your Library** (and in `Downloads/ReelKit`).
 
-The first start sets everything up by itself (a private copy of Python, the video engine and the converter) and takes a few minutes. After that, it opens in seconds.
+![Your library](docs/img/use-3-library.jpg)
 
-When it's ready, ReelKit opens in your browser. **Keep the small black window open** while you use it; closing that window quits ReelKit.
-
-#### Mac: "cannot be opened" or "Apple could not verify"
-
-This appears the first time because ReelKit isn't sold on the App Store. You only do this once:
-
-1. Click **Done** (or **OK**) on the message.
-2. Open **System Settings → Privacy & Security**, scroll down, and click **Open Anyway** next to "Start ReelKit (Mac).command".
-3. Double-click the file again and click **Open**.
-
-(On older Macs: right-click the file, choose **Open**, then click **Open** again.)
-
-#### Windows: "Windows protected your PC"
-
-Click **More info**, then **Run anyway**. You only do this once.
+That's it. Works with YouTube, Instagram, TikTok, X, Facebook, Vimeo, SoundCloud, Twitch, Reddit and 1,800+ more. Paste a playlist, or many links one per line, to get them all.
 
 ---
 
-## Using it
+## More help
 
-1. Copy the link of a video (the **Share → Copy link** button on most sites).
-2. Paste it in the big box. ReelKit shows the title and picture.
-3. Choose **Video** or **Audio**, then press the big button.
+### Mac says "Apple could not verify…" and there's no Open Anyway
 
-Your files go to the **ReelKit** folder inside your **Downloads** folder, one folder per video. You can change that folder on **The Desk** tab.
+Open **Terminal**, drag the file `launcher/start.sh` into it, put `bash ` in front, press Enter.
 
-### When a download asks for a login
+### A download asks for a login
 
 Some videos (private ones, age-limited ones, some Instagram posts) only open when you're logged in. On **The Desk**, under *Sites that need a login*, choose the browser where you're logged in to that site and try again. Leave it on *Nobody* the rest of the time.
 
----
-
-## Updates
+### Updates
 
 ReelKit checks once a day when it starts, and updates itself and its video engine (yt-dlp). Sites change often, so this matters. You can also check by hand on **The Desk**: it shows the engine version you have, the newest one, and an **Update now** button when there's something new. Your library and settings are never touched by an update.
 
-## Uninstall
+### Uninstall
 
 Delete the ReelKit folder. Your downloads stay in `Downloads/ReelKit` until you delete them too.
 
-## If something goes wrong
+### If something goes wrong
 
 - **The first start stopped with an error**: check your internet connection and start it again. If it keeps failing, delete the hidden `.runtime` folder inside the ReelKit folder and start again (on a Mac, press `Cmd + Shift + .` in Finder to see hidden folders).
 - **A site stopped working**: go to **The Desk** and press **Check again**, then **Update now** if it appears.
